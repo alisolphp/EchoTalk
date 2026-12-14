@@ -4,7 +4,7 @@
 ![Deploy](https://img.shields.io/github/deployments/alisolphp/EchoTalk/github-pages?label=pages&logo=githubpages)
 ![License](https://img.shields.io/github/license/alisolphp/EchoTalk?cacheSeconds=1)
 ![PWA](https://img.shields.io/badge/PWA-ready-green)
-![Coverage](https://img.shields.io/badge/coverage-87.25%25-green) <!-- COVERAGE_BADGE_LINE -->
+![Coverage](https://img.shields.io/badge/coverage-87.52%25-green) <!-- COVERAGE_BADGE_LINE -->
 
 EchoTalk is a **privacy-first, offline language training tool** that helps you master the **Shadowing** technique for improving pronunciation, fluency, and confidence. It works as a **Progressive Web App (PWA)**, requires no server, and keeps all your recordings securely on your device.
 
@@ -114,16 +114,17 @@ EchoTalk has **200+ unit tests** covering:
 | src/services/collection.service.ts | 91.32 | 74.11 | 78.57 | 91.32 |
 | src/services/data.service.ts | 87.89 | 81.73 | 83.33 | 87.89 |
 | src/services/my-sentences.service.ts | 96.7 | 89.13 | 100 | 96.7 |
-| src/services/practice.service.ts | 80.97 | 83.13 | 77.27 | 80.97 |
+| src/services/practice.service.ts | 81.08 | 83.13 | 77.27 | 81.08 |
 | src/services/promo.service.ts | 100 | 100 | 100 | 100 |
 | src/services/prompts.service.ts | 100 | 100 | 100 | 100 |
+| src/services/rating.service.ts | 98.59 | 87.5 | 100 | 98.59 |
 | src/services/ui.service.ts | 87.03 | 91.42 | 81.48 | 87.03 |
 | src/services/util.service.ts | 95.12 | 90.19 | 100 | 95.12 |
 | src/utils/dontapply-import.ts | 92.98 | 95.95 | 100 | 92.98 |
 | src/utils/html.ts | 100 | 100 | 100 | 100 |
 | src/utils/my-sentences.ts | 100 | 97.87 | 100 | 100 |
 | src/utils/string.extensions.ts | 100 | 100 | 100 | 100 |
-| All files | 87.25 | 87.27 | 88.26 | 87.25 |
+| All files | 87.52 | 87.28 | 88.46 | 87.52 |
 <!-- COVERAGE_TABLE_END -->
 
 ---
