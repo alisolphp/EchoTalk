@@ -425,3 +425,23 @@ body.is-offline .online-only-header .bi-wifi-off {
 .promo-block .btn-close {
     transform: scale(0.7);
 }
+
+/* Rating request (echotalk.ir only): same quiet look as the promo blocks, gold stars. */
+.rating-prompt {
+    color: var(--text-color);
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    font-size: 0.85rem;
+}
+
+.rating-prompt p {
+    opacity: 0.85;
+}
+
+.rating-prompt .rating-stars {
+    color: #ffc107;
+    letter-spacing: 0.1em;
+}
+
+.rating-prompt .btn-close {
+    transform: scale(0.7);
+}
