@@ -3,6 +3,7 @@ import { Modal } from 'bootstrap';
 import { EchoTalkApp } from '../app';
 import { Practice } from '../types';
 import { renderPromo } from './promo.service';
+import { renderRatingPrompt } from './rating.service';
 
 /**
  * Encapsulates the core logic for the practice session flow, including starting,
@@ -424,6 +425,7 @@ export class PracticeService {
         $('#practice-ui-container').addClass('d-none');
         $('#session-complete-container').html(completionHtml).removeClass('d-none');
         renderPromo(document.getElementById('session-complete-container'), 'end');
+        renderRatingPrompt(document.getElementById('session-complete-container'));
         $('#restartPracticeBtn').focus();
         this.app.collectionService.decorateCompletion();
 
