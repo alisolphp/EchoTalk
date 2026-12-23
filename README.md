@@ -19,6 +19,12 @@ EchoTalk is a **privacy-first, offline language training tool** that helps you m
 
 <img src="public/screenshots/echotalk-screenshots.gif" width="370" alt="EchoTalk Demo">
 
+### 🎬 EchoTalk in one minute
+
+A short introduction to shadowing and EchoTalk (AI-generated video):
+
+https://github.com/user-attachments/assets/cc901d25-6a70-4c6e-b86a-27502fe41584
+
 ---
 
 ## ✨ Features
