@@ -407,12 +407,12 @@
                                         const container = document.getElementById("introVideoContainer");
 
                                         // YouTube needs a VPN for visitors of echotalk.ir, so that host serves the video itself.
-                                        // The two files live in media/ on the host; they are not part of the repository or the build.
+                                        // The two files live in /s3/EchoTalk/ on the host; they are not part of the repository or the build.
                                         if (["echotalk.ir", "www.echotalk.ir"].includes(location.hostname)) {
                                             button.parentElement.classList.add("d-none");
                                             document.getElementById("collapseOne").addEventListener("show.bs.collapse", function() {
                                                 if (!container.querySelector("video")) {
-                                                    container.innerHTML = `<video src="media/echotalk-intro.mp4" poster="media/echotalk-intro-cover.jpg" title="EchoTalk intro video" preload="none" controls playsinline></video>`;
+                                                    container.innerHTML = `<video src="/s3/EchoTalk/echotalk-intro.mp4" poster="/s3/EchoTalk/echotalk-intro-cover.jpg" title="EchoTalk intro video" preload="none" controls playsinline></video>`;
                                                 }
                                                 container.classList.remove("d-none");
                                             });

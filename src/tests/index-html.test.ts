@@ -59,8 +59,8 @@ describe('index.html structure', () => {
 
         const videos = container.querySelectorAll('video');
         expect(videos.length).toBe(1);
-        expect(videos[0].getAttribute('src')).toBe('media/echotalk-intro.mp4');
-        expect(videos[0].getAttribute('poster')).toBe('media/echotalk-intro-cover.jpg');
+        expect(videos[0].getAttribute('src')).toBe('/s3/EchoTalk/echotalk-intro.mp4');
+        expect(videos[0].getAttribute('poster')).toBe('/s3/EchoTalk/echotalk-intro-cover.jpg');
         expect(videos[0].getAttribute('preload')).toBe('none');
         expect(videos[0].hasAttribute('controls')).toBe(true);
         expect(videos[0].hasAttribute('playsinline')).toBe(true);
