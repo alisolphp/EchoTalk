@@ -11,26 +11,33 @@ describe('index.html structure', () => {
         expect((html.match(/<button\b/g) || []).length).toBe((html.match(/<\/button>/g) || []).length);
     });
 
-    it('loads the EchoTalk intro video only after a click, in a portrait frame', () => {
+    const openIntroSection = (hostname: string) => {
         const page = new DOMParser().parseFromString(html, 'text/html');
         const section = page.getElementById('collapseOne')!;
-        const script = Array.from(section.querySelectorAll('script'), s => s.textContent!).find(s => s.includes('loadIntroVideoBtn'))!;
-        document.body.innerHTML = section.innerHTML;
+        const script = Array.from(section.querySelectorAll('script'), s => s.textContent!).find(s => s.includes('introVideoContainer'))!;
+        document.body.innerHTML = section.outerHTML;
         const container = document.getElementById('introVideoContainer')!;
-        container.scrollIntoView = () => {};
-        new Function(script)();
+        new Function('location', script)({ hostname });
 
-        expect(container.querySelector('iframe')).toBeNull();
-        expect(container.classList.contains('d-none')).toBe(true);
+        // Nothing is requested until the section is opened.
+        expect(container.children.length).toBe(0);
 
-        document.getElementById('loadIntroVideoBtn')!.click();
-        document.getElementById('loadIntroVideoBtn')!.click();
+        const open = () => document.getElementById('collapseOne')!.dispatchEvent(new Event('show.bs.collapse'));
+        open();
+        open();
 
-        const frames = container.querySelectorAll('iframe');
-        expect(frames.length).toBe(1);
-        expect(frames[0].getAttribute('src')).toBe('https://www.youtube.com/embed/QyZo4b26AMc?autoplay=1');
+        expect(container.children.length).toBe(1);
         expect(container.classList.contains('d-none')).toBe(false);
         expect(container.getAttribute('style')).toContain('--bs-aspect-ratio');
+        expect(document.getElementById('loadIntroVideoBtn')).toBeNull();
+        return container.firstElementChild!;
+    };
+
+    it('shows the YouTube player as soon as the section is opened, without autoplay', () => {
+        const player = openIntroSection('alisolphp.github.io');
+
+        expect(player.tagName).toBe('IFRAME');
+        expect(player.getAttribute('src')).toBe('https://www.youtube.com/embed/QyZo4b26AMc');
     });
 
     it('keeps a link to the intro video on YouTube', () => {
@@ -42,30 +49,14 @@ describe('index.html structure', () => {
     });
 
     it.each(['echotalk.ir', 'www.echotalk.ir'])('plays the intro video from its own files on %s (no YouTube without a VPN)', hostname => {
-        const page = new DOMParser().parseFromString(html, 'text/html');
-        const section = page.getElementById('collapseOne')!;
-        const script = Array.from(section.querySelectorAll('script'), s => s.textContent!).find(s => s.includes('loadIntroVideoBtn'))!;
-        document.body.innerHTML = section.outerHTML;
-        const container = document.getElementById('introVideoContainer')!;
-        new Function('location', script)({ hostname });
+        const player = openIntroSection(hostname);
 
-        expect(document.getElementById('loadIntroVideoBtn')!.parentElement!.classList.contains('d-none')).toBe(true);
-        // Nothing is downloaded until the section is opened.
-        expect(container.querySelector('video')).toBeNull();
-
-        const open = () => document.getElementById('collapseOne')!.dispatchEvent(new Event('show.bs.collapse'));
-        open();
-        open();
-
-        const videos = container.querySelectorAll('video');
-        expect(videos.length).toBe(1);
-        expect(videos[0].getAttribute('src')).toBe('/s3/EchoTalk/echotalk-intro.mp4');
-        expect(videos[0].getAttribute('poster')).toBe('/s3/EchoTalk/echotalk-intro-cover.jpg');
-        expect(videos[0].getAttribute('preload')).toBe('none');
-        expect(videos[0].hasAttribute('controls')).toBe(true);
-        expect(videos[0].hasAttribute('playsinline')).toBe(true);
-        expect(container.querySelector('iframe')).toBeNull();
-        expect(container.classList.contains('d-none')).toBe(false);
+        expect(player.tagName).toBe('VIDEO');
+        expect(player.getAttribute('src')).toBe('/s3/EchoTalk/echotalk-intro.mp4');
+        expect(player.getAttribute('poster')).toBe('/s3/EchoTalk/echotalk-intro-cover.jpg');
+        expect(player.getAttribute('preload')).toBe('none');
+        expect(player.hasAttribute('controls')).toBe(true);
+        expect(player.hasAttribute('playsinline')).toBe(true);
     });
 
     it('has unique element ids', () => {
