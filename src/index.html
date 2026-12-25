@@ -412,6 +412,22 @@
                                     <li><strong>Your Data is Protected:</strong> All your practices and recordings stay securely on your device and are never sent to any server.</li>
                                     <li><strong>Installable on Your Phone:</strong> Add EchoTalk to your home screen just like a regular app for easy access anytime, anywhere.</li>
                                 </ul>
+                                <div class="text-center mb-3">
+                                    <button type="button" class="btn btn-outline-danger" id="loadIntroVideoBtn">
+                                        <i class="bi bi-youtube"></i> Watch EchoTalk in one minute
+                                    </button>
+                                </div>
+                                <div id="introVideoContainer" class="ratio mx-auto d-none" style="--bs-aspect-ratio: 177.78%; max-width: 280px;"></div>
+                                <script>
+                                    document.getElementById("loadIntroVideoBtn").addEventListener("click", function() {
+                                        const container = document.getElementById("introVideoContainer");
+                                        if (!container.querySelector("iframe")) {
+                                            container.innerHTML = `<iframe src="https://www.youtube.com/embed/QyZo4b26AMc?autoplay=1" title="EchoTalk intro video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                                        }
+                                        container.classList.remove("d-none");
+                                        container.scrollIntoView({ behavior: "smooth" });
+                                    });
+                                </script>
                             </div>
                         </div>
                     </div>
