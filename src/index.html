@@ -394,39 +394,21 @@
                                         container.scrollIntoView({ behavior: "smooth" });
                                     });
                                 </script>
-                                <div class="text-center mt-3 mb-3">
-                                    <button type="button" class="btn btn-outline-danger" id="loadIntroVideoBtn">
-                                        <i class="bi bi-youtube"></i> Watch EchoTalk in one minute
-                                    </button>
-                                </div>
-                                <div id="introVideoContainer" class="ratio mx-auto d-none" style="--bs-aspect-ratio: 177.78%; max-width: 280px;"></div>
+                                <div id="introVideoContainer" class="ratio mx-auto mt-3 d-none" style="--bs-aspect-ratio: 177.78%; max-width: 280px;"></div>
                                 <p class="text-center small mt-2 mb-0"><a href="https://youtube.com/shorts/QyZo4b26AMc" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
                                 <script>
-                                    (function() {
-                                        const button = document.getElementById("loadIntroVideoBtn");
+                                    // The player is added when the section is opened, so nothing is requested before that.
+                                    // YouTube needs a VPN for visitors of echotalk.ir, so that host serves the video itself.
+                                    // The two files live in /s3/EchoTalk/ on the host; they are not part of the repository or the build.
+                                    document.getElementById("collapseOne").addEventListener("show.bs.collapse", function() {
                                         const container = document.getElementById("introVideoContainer");
-
-                                        // YouTube needs a VPN for visitors of echotalk.ir, so that host serves the video itself.
-                                        // The two files live in /s3/EchoTalk/ on the host; they are not part of the repository or the build.
-                                        if (["echotalk.ir", "www.echotalk.ir"].includes(location.hostname)) {
-                                            button.parentElement.classList.add("d-none");
-                                            document.getElementById("collapseOne").addEventListener("show.bs.collapse", function() {
-                                                if (!container.querySelector("video")) {
-                                                    container.innerHTML = `<video src="/s3/EchoTalk/echotalk-intro.mp4" poster="/s3/EchoTalk/echotalk-intro-cover.jpg" title="EchoTalk intro video" preload="none" controls playsinline></video>`;
-                                                }
-                                                container.classList.remove("d-none");
-                                            });
-                                            return;
+                                        if (!container.firstElementChild) {
+                                            container.innerHTML = ["echotalk.ir", "www.echotalk.ir"].includes(location.hostname)
+                                                ? `<video src="/s3/EchoTalk/echotalk-intro.mp4" poster="/s3/EchoTalk/echotalk-intro-cover.jpg" title="EchoTalk intro video" preload="none" controls playsinline></video>`
+                                                : `<iframe src="https://www.youtube.com/embed/QyZo4b26AMc" title="EchoTalk intro video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
                                         }
-
-                                        button.addEventListener("click", function() {
-                                            if (!container.querySelector("iframe")) {
-                                                container.innerHTML = `<iframe src="https://www.youtube.com/embed/QyZo4b26AMc?autoplay=1" title="EchoTalk intro video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                                            }
-                                            container.classList.remove("d-none");
-                                            container.scrollIntoView({ behavior: "smooth" });
-                                        });
-                                    })();
+                                        container.classList.remove("d-none");
+                                    });
                                 </script>
                             </div>
                         </div>
